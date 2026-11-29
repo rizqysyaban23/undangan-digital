@@ -40,7 +40,7 @@ export default function CoupleSection({ isOpened = true }) {
             variant="photo"
             delay={100}
             enabled={isOpened}
-            className="relative w-60 sm:w-68 aspect-[3/4] p-3 bg-warm-white rounded-t-full rounded-b-[2.25rem] border border-antique-gold/65 shadow-[0_18px_45px_rgba(35,74,120,0.14)] mb-6 group"
+            className="relative w-60 sm:w-68 p-3 bg-warm-white rounded-t-full rounded-b-[2.25rem] border border-antique-gold/65 shadow-[0_18px_45px_rgba(35,74,120,0.14)] mb-6 group"
           >
             <div className="absolute inset-2 rounded-t-full rounded-b-[1.85rem] border border-traditional-blue/25 pointer-events-none z-10" />
             <JavaneseCornerOrnament
@@ -55,12 +55,13 @@ export default function CoupleSection({ isOpened = true }) {
               secondaryColor="#9E8152"
               className="absolute bottom-2.5 right-2.5 w-10 h-10 z-20"
             />
-            <div className="w-full h-full overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-sky-heritage">
+            <div className="w-full aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-sky-heritage">
               <img
                 src={groom.photo}
                 alt={groom.photoAlt}
-                loading="lazy"
-                className="lux-image-inner w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="eager"
+                decoding="async"
+                className="lux-image-inner block w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
             </div>
           </RevealItem>
@@ -125,7 +126,7 @@ export default function CoupleSection({ isOpened = true }) {
             variant="photo"
             delay={100}
             enabled={isOpened}
-            className="relative w-60 sm:w-68 aspect-[3/4] p-3 bg-warm-white rounded-t-full rounded-b-[2.25rem] border border-antique-gold/65 shadow-[0_18px_45px_rgba(35,74,120,0.14)] mb-6 group"
+            className="relative w-60 sm:w-68 p-3 bg-warm-white rounded-t-full rounded-b-[2.25rem] border border-antique-gold/65 shadow-[0_18px_45px_rgba(35,74,120,0.14)] mb-6 group"
           >
             <div className="absolute inset-2 rounded-t-full rounded-b-[1.85rem] border border-traditional-blue/25 pointer-events-none z-10" />
             <JavaneseCornerOrnament
@@ -140,12 +141,13 @@ export default function CoupleSection({ isOpened = true }) {
               secondaryColor="#9E8152"
               className="absolute bottom-2.5 right-2.5 w-10 h-10 z-20"
             />
-            <div className="w-full h-full overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-sky-heritage">
+            <div className="w-full aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-sky-heritage">
               <img
                 src={bride.photo}
                 alt={bride.photoAlt}
-                loading="lazy"
-                className="lux-image-inner w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="eager"
+                decoding="async"
+                className="lux-image-inner block w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
             </div>
           </RevealItem>

@@ -49,6 +49,22 @@ export default function App() {
 
   useEffect(() => {
     setGuestName(getGuestNameFromUrl(window.location.search));
+
+    // Preload seluruh foto di latar belakang saat tamu masih di Opening Cover
+    // agar ketika di-scroll semua foto sudah siap dan langsung muncul tanpa loading lama
+    const allPhotos = [
+      weddingConfig.visuals.heroPhoto,
+      weddingConfig.couple.groom.photo,
+      weddingConfig.couple.bride.photo,
+      ...weddingConfig.gallery.map((g) => g.src),
+      weddingConfig.visuals.closingPhoto,
+    ];
+    allPhotos.forEach((src) => {
+      if (src) {
+        const img = new Image();
+        img.src = src;
+      }
+    });
   }, []);
 
   useEffect(() => {

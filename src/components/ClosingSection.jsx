@@ -92,14 +92,15 @@ export default function ClosingSection({ isOpened = true }) {
             variant="photo"
             delay={140}
             enabled={isOpened}
-            className="relative w-48 sm:w-56 aspect-[3/4] p-2.5 rounded-t-full rounded-b-[2rem] border border-antique-gold/65 bg-pale-blue mt-4 mb-7 overflow-hidden shadow-lg"
+            className="relative w-48 sm:w-56 p-2.5 rounded-t-full rounded-b-[2rem] border border-antique-gold/65 bg-pale-blue mt-4 mb-7 shadow-lg"
           >
-            <div className="w-full h-full overflow-hidden rounded-t-full rounded-b-[1.65rem]">
+            <div className="w-full aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[1.65rem]">
               <img
                 src={weddingConfig.visuals.closingPhoto}
                 alt={`Prewedding ${groom.fullName} & ${bride.fullName}`}
-                loading="lazy"
-                className="lux-image-inner w-full h-full object-cover object-center"
+                loading="eager"
+                decoding="async"
+                className="lux-image-inner block w-full h-full object-cover object-center"
               />
             </div>
           </RevealItem>

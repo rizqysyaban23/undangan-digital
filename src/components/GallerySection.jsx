@@ -5,8 +5,11 @@ import { JavaneseDivider, MelatiOrnament } from './JavaneseOrnaments';
 import { RevealItem } from './RevealOnScroll';
 
 /**
- * SECTION 07 — PREWEDDING GALLERY (PER-PHOTO SCROLL REVEAL)
- * Setiap judul dan setiap bingkai foto diobservasi secara individual saat user scroll ke bawah.
+ * SECTION 07 — PREWEDDING GALLERY
+ * - Perbaikan bingkai foto di HP (iOS Safari & Android):
+ *   `aspect-[3/4]` dan `aspect-[16/10]` diletakkan pada `<div>` gambar di dalam kartu,
+ *   bukan pada `<button>` luar, serta tanpa `translate-y` yang membuat bagian bawah terpotong.
+ *   Dengan demikian, bingkai putih dan garis border bawah selalu utuh 100% di semua layar HP.
  */
 export default function GallerySection({ isOpened = true }) {
   const photos = weddingConfig.gallery;
@@ -54,16 +57,29 @@ export default function GallerySection({ isOpened = true }) {
     touchEndX.current = null;
   };
 
-  const getMobileEditorialPattern = (index) => {
-    const patterns = [
-      'col-span-1 aspect-[3/4]',
-      'col-span-1 aspect-[3/4] translate-y-3',
-      'col-span-2 aspect-[16/10] mt-2',
-      'col-span-1 aspect-[3/4]',
-      'col-span-1 aspect-[3/4] -translate-y-2',
-      'col-span-2 aspect-[16/10]',
+  // Pola Grid Mobile 2 Kolom yang Sejajar & Proporsional (Tanpa translate-y yang memotong border bawah)
+  const getGridSpanClass = (index) => {
+    const spans = [
+      'col-span-1',
+      'col-span-1',
+      'col-span-2',
+      'col-span-1',
+      'col-span-1',
+      'col-span-2',
     ];
-    return patterns[index % patterns.length];
+    return spans[index % spans.length];
+  };
+
+  const getInnerAspectClass = (index) => {
+    const aspects = [
+      'aspect-[3/4]',
+      'aspect-[3/4]',
+      'aspect-[16/11]',
+      'aspect-[3/4]',
+      'aspect-[3/4]',
+      'aspect-[16/11]',
+    ];
+    return aspects[index % aspects.length];
   };
 
   return (
@@ -73,7 +89,7 @@ export default function GallerySection({ isOpened = true }) {
       className="relative py-20 px-5 sm:px-8 bg-ivory bg-kawung-light text-midnight-navy"
     >
       <div className="max-w-lg mx-auto">
-        {/* Header Galeri (Muncul Bertahap Saat Di-scroll) */}
+        {/* Header Galeri */}
         <div className="text-center flex flex-col items-center mb-11">
           <RevealItem variant="text" delay={80} enabled={isOpened}>
             <MelatiOrnament className="w-9 h-9 mb-3" color="#315E8C" accent="#9E8152" />
@@ -104,8 +120,8 @@ export default function GallerySection({ isOpened = true }) {
           </RevealItem>
         </div>
 
-        {/* Asymmetric Editorial Grid — Setiap foto diobservasi sendiri saat user scroll */}
-        <div className="grid grid-cols-2 gap-3.5 sm:gap-5 items-start">
+        {/* Grid Galeri dengan Bingkai Utuh (Tidak Terpotong di Bawah) */}
+        <div className="grid grid-cols-2 gap-4 items-stretch">
           {photos.map((photo, index) => (
             <RevealItem
               key={photo.id}
@@ -117,18 +133,23 @@ export default function GallerySection({ isOpened = true }) {
               onClick={() => openLightbox(index)}
               data-testid={`gallery-item-${index}`}
               aria-label={`Perbesar ${photo.alt}`}
-              className={`group relative w-full overflow-hidden rounded-3xl bg-warm-white p-1.5 sm:p-2 border border-antique-gold/55 shadow-md text-left transition-all duration-500 hover:border-royal-blue hover:shadow-xl focus:outline-none ${getMobileEditorialPattern(
+              className={`group block w-full rounded-[1.5rem] bg-warm-white p-2 border border-antique-gold/60 shadow-[0_8px_24px_rgba(35,74,120,0.1)] text-left transition-all duration-500 hover:border-royal-blue hover:shadow-xl focus:outline-none ${getGridSpanClass(
                 index
               )}`}
             >
-              <div className="relative w-full h-full overflow-hidden rounded-[1.2rem] bg-sky-heritage">
+              <div
+                className={`relative w-full overflow-hidden rounded-[1.1rem] bg-sky-heritage ${getInnerAspectClass(
+                  index
+                )}`}
+              >
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  loading="lazy"
-                  className="lux-image-inner w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                  className="lux-image-inner block w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-royal-blue/0 group-hover:bg-royal-blue/30 transition-colors duration-300 flex items-center justify-center">
+                <div className="absolute inset-0 bg-royal-blue/0 group-hover:bg-royal-blue/25 transition-colors duration-300 flex items-center justify-center">
                   <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-warm-white/95 border border-antique-gold/70 text-midnight-navy font-royal font-bold text-[10px] tracking-[0.2em] uppercase shadow-sm">
                     <Maximize2 className="w-3 h-3 text-royal-blue" />
                     Lihat
@@ -140,7 +161,7 @@ export default function GallerySection({ isOpened = true }) {
         </div>
       </div>
 
-      {/* Lightbox Modal Terkunci di Ukuran Mobile (max-w-[430px]) */}
+      {/* Lightbox Modal */}
       {isLightboxOpen && photos[activeIndex] && (
         <div
           role="dialog"
@@ -183,7 +204,7 @@ export default function GallerySection({ isOpened = true }) {
               <img
                 src={photos[activeIndex].src}
                 alt={photos[activeIndex].alt}
-                className="max-h-[70vh] w-auto object-contain rounded-3xl border border-antique-gold/60 bg-warm-white p-1.5 shadow-2xl transition-all duration-300"
+                className="max-h-[70vh] w-auto object-contain rounded-3xl border border-antique-gold/60 bg-warm-white p-2 shadow-2xl transition-all duration-300"
               />
             </div>
 

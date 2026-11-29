@@ -96,13 +96,16 @@ export default function HeroSection({ isOpened }) {
         </p>
 
         {/* Bingkai Foto Kubah Keraton Jawa */}
-        <div className="lux-image-frame delay-300 relative w-64 sm:w-72 aspect-[3/4] p-2.5 rounded-t-full rounded-b-[2.25rem] border border-antique-gold/65 bg-warm-white shadow-[0_18px_45px_rgba(35,74,120,0.18)] mb-8">
+        <div className="lux-image-frame delay-300 relative w-64 sm:w-72 p-2.5 rounded-t-full rounded-b-[2.25rem] border border-antique-gold/65 bg-warm-white shadow-[0_18px_45px_rgba(35,74,120,0.18)] mb-8">
           <div className="absolute inset-1.5 rounded-t-full rounded-b-[1.85rem] border border-traditional-blue/25 pointer-events-none z-10" />
-          <div className="w-full h-full overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-sky-heritage">
+          <div className="w-full aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[1.85rem] bg-sky-heritage">
             <img
               src={weddingConfig.visuals.heroPhoto}
               alt={`Prewedding ${weddingConfig.couple.groom.fullName} & ${weddingConfig.couple.bride.fullName}`}
-              className="lux-image-inner w-full h-full object-cover object-center"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              className="lux-image-inner block w-full h-full object-cover object-center"
             />
           </div>
           <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 bg-warm-white px-3 py-1 rounded-full border border-antique-gold/60 shadow-sm">
